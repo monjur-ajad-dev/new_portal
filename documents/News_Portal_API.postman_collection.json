@@ -1,0 +1,677 @@
+{
+	"info": {
+		"_postman_id": "76428c05-7f94-434a-9ef8-8d48a3138b72",
+		"name": "News Portal API",
+		"description": "Secure News Portal API with AES-256-CBC Encryption",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password\",\n    \"password_confirmation\": \"password\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/v1/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/v1/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify 2FA",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"otp\": \"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/v1/verify-2fa",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"verify-2fa"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v1/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v1/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Public News",
+			"item": [
+				{
+					"name": "List Articles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v1/articles",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"articles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "View Article",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v1/articles/some-slug",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"articles",
+								"some-slug"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v1/categories",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Comments",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/v1/articles/1/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"articles",
+								"1",
+								"comments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Post Comment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"Great article!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/v1/articles/1/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"v1",
+								"articles",
+								"1",
+								"comments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CMS (Protected)",
+			"item": [
+				{
+					"name": "Articles",
+					"item": [
+						{
+							"name": "List CMS Articles",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/v1/cms/articles",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"articles"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Article",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"New Article\",\n    \"content\": \"Full content here\",\n    \"category_id\": 1,\n    \"status\": \"draft\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/v1/cms/articles",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"articles"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Article",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Updated Title\",\n    \"content\": \"Updated content\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/v1/cms/articles/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"articles",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Review Article",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/v1/cms/articles/1/review",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"articles",
+										"1",
+										"review"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Approve Article",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/v1/cms/articles/1/approve",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"articles",
+										"1",
+										"approve"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Media & Ads",
+					"item": [
+						{
+							"name": "Upload Media",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "file",
+									"file": {
+										"src": ""
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/v1/cms/media/upload",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"media",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create Ad",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Sample Ad\",\n    \"image_url\": \"...\",\n    \"link\": \"...\",\n    \"position\": \"header\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/v1/cms/ads",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"ads"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "List Active Ads",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/v1/active-ads",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"active-ads"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Management",
+					"item": [
+						{
+							"name": "Moderate Comment",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"approved\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/v1/cms/comments/1/moderate",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"comments",
+										"1",
+										"moderate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "List Roles",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/v1/cms/roles",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"roles"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "List Permissions",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/v1/cms/permissions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"permissions"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Assign Permission",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"permission_id\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/v1/cms/roles/1/assign",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"v1",
+										"cms",
+										"roles",
+										"1",
+										"assign"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{api_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"const CryptoJS = require('crypto-js');",
+					"",
+					"// 1. Encryption Secret from Environment",
+					"const secret = pm.environment.get('encryption_secret') || 'default_secret_change_me';",
+					"",
+					"// 2. Encryption Logic",
+					"function encrypt(data) {",
+					"    const jsonData = JSON.stringify(data);",
+					"    const salt = CryptoJS.lib.WordArray.random(16);",
+					"    const iv = CryptoJS.lib.WordArray.random(16);",
+					"    ",
+					"    const key = CryptoJS.PBKDF2(secret, salt, {",
+					"        keySize: 32 / 4,",
+					"        iterations: 10000,",
+					"        hasher: CryptoJS.algo.SHA256",
+					"    });",
+					"",
+					"    const encrypted = CryptoJS.AES.encrypt(jsonData, key, {",
+					"        iv: iv,",
+					"        mode: CryptoJS.mode.CBC,",
+					"        padding: CryptoJS.pad.Pkcs7",
+					"    });",
+					"",
+					"    return {",
+					"        payload: encrypted.toString(),",
+					"        iv: iv.toString(CryptoJS.enc.Base64),",
+					"        salt: salt.toString(CryptoJS.enc.Base64)",
+					"    };",
+					"}",
+					"",
+					"// 3. Automated Request Encryption",
+					"if (pm.request.body && pm.request.body.mode === 'raw' && pm.request.body.raw) {",
+					"    try {",
+					"        const body = JSON.parse(pm.request.body.raw);",
+					"        if (body && !body.payload) {",
+					"            const encryptedBody = encrypt(body);",
+					"            pm.request.body.update(JSON.stringify(encryptedBody));",
+					"            console.log('Request payload encrypted');",
+					"        }",
+					"    } catch (e) {",
+					"        // Not JSON, skip",
+					"    }",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"const CryptoJS = require('crypto-js');",
+					"",
+					"// 1. Decryption Logic",
+					"const secret = pm.environment.get('encryption_secret') || 'default_secret_change_me';",
+					"",
+					"function decrypt(payload, ivBase64, saltBase64) {",
+					"    const salt = CryptoJS.enc.Base64.parse(saltBase64);",
+					"    const iv = CryptoJS.enc.Base64.parse(ivBase64);",
+					"    ",
+					"    const key = CryptoJS.PBKDF2(secret, salt, {",
+					"        keySize: 32 / 4,",
+					"        iterations: 10000,",
+					"        hasher: CryptoJS.algo.SHA256",
+					"    });",
+					"",
+					"    const decrypted = CryptoJS.AES.decrypt(payload, key, {",
+					"        iv: iv,",
+					"        mode: CryptoJS.mode.CBC,",
+					"        padding: CryptoJS.pad.Pkcs7",
+					"    });",
+					"",
+					"    return JSON.parse(decrypted.toString(CryptoJS.enc.Utf8));",
+					"}",
+					"",
+					"// 2. Automated Response Decryption",
+					"if (pm.response.json) {",
+					"    const response = pm.response.json();",
+					"    if (response.payload && response.iv && response.salt) {",
+					"        try {",
+					"            const decryptedData = decrypt(response.payload, response.iv, response.salt);",
+					"            // Wrap decrypted data back into a virtual response object for easier debugging",
+					"            console.log('Decrypted Response:', decryptedData);",
+					"            // Optional: You could update response content if Postman supported it easily, ",
+					"            // but for now, we just log it and store it in environment for the next request if needed.",
+					"            pm.environment.set('last_response', JSON.stringify(decryptedData));",
+					"        } catch (e) {",
+					"            console.error('Decryption failed:', e.message);",
+					"        }",
+					"    }",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://news-portal-api.test",
+			"type": "string"
+		},
+		{
+			"key": "api_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "encryption_secret",
+			"value": "default_secret_change_me",
+			"type": "string"
+		}
+	]
+}
